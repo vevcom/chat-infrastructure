@@ -1,8 +1,8 @@
 #!/bin/bash
-# Checks the running development stack against what the root README says of it: who may create a
-# space, that no room is encrypted, what the application may do, and what a user may not. Run from
-# this directory once `docker compose up -d` has settled. It leaves two users, a space and its rooms
-# behind; `docker compose down -v` clears them.
+# Checks the running development stack against what docs/developers/spaces-and-rooms.md says of it:
+# who may create a space, that no room is encrypted, what the application may do, and what a user may
+# not. Run from this directory once `docker compose up -d` has settled. It leaves two users, a space
+# and its rooms behind; `docker compose down -v` clears them.
 set -euo pipefail
 
 HS=${HS:-http://matrix.chat.localhost:8008}

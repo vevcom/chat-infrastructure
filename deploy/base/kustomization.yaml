@@ -1,5 +1,6 @@
 # Synapse, MAS and Element Web, in the shape of one installation: nothing here names a domain, a
-# certificate or a secret. An overlay includes this directory and fills those in, see README.md.
+# certificate or a secret. An overlay includes this directory and fills those in, see
+# docs/developers/installation.md.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
