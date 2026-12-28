@@ -2,7 +2,7 @@ name: release
 
 # Publishing a GitHub release opens a pull request on vivat that points its chat overlay at the
 # release. Merging that pull request is the deploy. Nothing is built: Synapse, MAS and Element Web
-# run from their own images, pinned in deploy/base. See README.md.
+# run from their own images, pinned in deploy/base. See docs/developers/releasing.md.
 on:
   release:
     types: [ published ]

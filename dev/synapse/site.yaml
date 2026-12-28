@@ -1,6 +1,7 @@
 # What is this installation's own of Synapse's config, beside deploy/base/synapse/homeserver.yaml.
 
-# The part after the colon in every user id and room id. It can never change, see the root README.
+# The part after the colon in every user id and room id. It can never change, see
+# docs/developers/installation.md.
 server_name: chat.localhost
 public_baseurl: http://matrix.chat.localhost:8008/
 

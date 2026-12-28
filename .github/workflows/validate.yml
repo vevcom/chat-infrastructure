@@ -20,7 +20,7 @@ jobs:
       run: kustomize build deploy/base | ./kubeconform -strict -summary -ignore-missing-schemas
 
   # The development stack runs on the config of deploy/base, so this is production's config
-  # started and held against what the README says of it.
+  # started and held against what docs/developers/spaces-and-rooms.md says of it.
   dev:
     runs-on: ubuntu-latest
     steps:
