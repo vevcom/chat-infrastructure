@@ -1,8 +1,9 @@
 name: release
 
-# Publishing a GitHub release opens a pull request on vivat that points its chat overlay at the
-# release. Merging that pull request is the deploy. Nothing is built: Synapse, MAS and Element Web
-# run from their own images, pinned in deploy/base. See docs/developers/releasing.md.
+# Publishing a GitHub release opens a pull request on vivat that points its chat overlay and the
+# chat docs on its docs server at the release. Merging that pull request is the deploy. Nothing is
+# built: Synapse, MAS and Element Web run from their own images, pinned in deploy/base. See
+# docs/developers/releasing.md.
 on:
   release:
     types: [ published ]
@@ -37,8 +38,26 @@ jobs:
         RELEASE_TAG: ${{ github.event.release.tag_name }}
       run: |
         file=clusters/prod/chat/kustomization.yaml
+        docs=clusters/prod/docs/kustomization.yaml
+        # The tag goes into a sed replacement, so it holds nothing sed or a path would read as its own.
+        if ! printf '%s' "$RELEASE_TAG" | grep -Eq '^[A-Za-z0-9._-]+$'; then
+          echo "The release tag '$RELEASE_TAG' has characters other than letters, digits, '.', '_' and '-'"
+          exit 1
+        fi
         sed -i -E "s#(github\.com/vevcom/chat-infrastructure//deploy/base\?ref=)[^[:space:]]+#\1$RELEASE_TAG#" "$file"
-        [ "$(grep -c "ref=$RELEASE_TAG" "$file")" = 1 ]
+        if [ "$(grep -c "ref=$RELEASE_TAG" "$file")" != 1 ]; then
+          echo "Expected one line with 'ref=$RELEASE_TAG' in vivat's $file"
+          exit 1
+        fi
+        if [ -f "$docs" ]; then
+          sed -i -E "s#^([[:space:]]*- chat=).*#\1$RELEASE_TAG#" "$docs"
+          if [ "$(grep -cF -- "- chat=$RELEASE_TAG" "$docs")" != 1 ]; then
+            echo "Expected one line '- chat=$RELEASE_TAG' in vivat's $docs"
+            exit 1
+          fi
+        else
+          echo "vivat has no $docs, so only the chat overlay is moved"
+        fi
         git diff
     - uses: peter-evans/create-pull-request@v7
       with:
@@ -46,4 +65,6 @@ jobs:
         branch: deploy/chat-${{ github.event.release.tag_name }}
         commit-message: "deploy(chat): ${{ github.event.release.tag_name }} to prod"
         title: "deploy(chat): ${{ github.event.release.tag_name }} to prod"
-        body: Merging this deploys ${{ github.event.release.html_url }} through Argo CD.
+        body: >-
+          Merging this deploys ${{ github.event.release.html_url }} through Argo CD.
+          If the diff has clusters/prod/docs, it also moves the docs of chat-infrastructure on the docs server to the release.
