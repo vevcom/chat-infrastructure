@@ -33,9 +33,14 @@ has the server name in it. **An overlay that leaves it out runs without these ru
 Three things keep every room unencrypted, and they go together:
 
 - Synapse turns encryption on for no new room, by a setting in `homeserver.yaml`.
-- Clients are told so in the well-known file Synapse serves, by another setting there, so they do not offer it.
-- The module holds it for a client that does not listen: it leaves out the encryption a new room asks for, and refuses it
-  later.
+- Clients are told in the well-known file Synapse serves, by another setting there, that it is off unless asked for. They
+  are not told that it is forced off: Element then gives its user no identity at sign-in, and an Element left at its
+  defaults (`force_verification`), as one that is not hosted here may be, stops them at its next load to confirm one. So a
+  client may still offer encryption, and Element makes its user an identity at sign-in, with no recovery key unless they
+  make one. The client hosted here then asks them to confirm the identity at each new sign-in, in a second browser or after
+  a sign-out, on a page they can close.
+- The module holds it for a client that asks: it leaves out the encryption a new room asks for, and refuses it later. The
+  user is not told: the room is made unencrypted, and the switch in a room's settings goes back off.
 
 ## A space
 

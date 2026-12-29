@@ -33,8 +33,8 @@ homeserver alone, so federation is off in `deploy/base/synapse/homeserver.yaml`.
 HTTP through three ingresses, in `deploy/base/ingress.yaml`, each with a host of its own:
 
 - **The client's host is also the [server name](installation.md#the-server-name)**, since that is where a client looks for
-  `/.well-known/matrix`. So that path on it goes to Synapse, which answers where the homeserver is and that no room is
-  encrypted.
+  `/.well-known/matrix`. So that path on it goes to Synapse, which answers where the homeserver is and that a room is not
+  encrypted unless asked for.
 - **Synapse's host publishes only what clients use.** Synapse serves its admin api and the api MAS calls on the same port, so
   a wider path on this ingress would publish those too.
 - **MAS's host publishes the port browsers reach.** The admin api is on a port of its own, which

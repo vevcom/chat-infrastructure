@@ -161,8 +161,8 @@ check "the application sets a user's name" "Kari Nordmann" \
 
 check "MAS's admin api is not on the port browsers reach" 404 \
     "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $admin" "$MAS/api/admin/v1/users")"
-check "clients are told that no room is encrypted" true \
-    "$(curl -s "$HS/.well-known/matrix/client" | jq '.["io.element.e2ee"].force_disable')"
+check "clients are told that a room is not encrypted unless asked for, and not that it is forced off" '{"default":false}' \
+    "$(curl -s "$HS/.well-known/matrix/client" | jq -c '.["io.element.e2ee"]')"
 
 check "the client is served, set up for this homeserver" "$SERVER" \
     "$(curl -s "$CLIENT/config.json" | jq -r '.default_server_config["m.homeserver"].server_name')"
