@@ -46,14 +46,15 @@ enable_set_displayname: false
 enable_set_avatar_url: false
 enable_3pid_changes: false
 
-# No room is encrypted. Synapse turns it on for none, the module refuses it, see
-# omegaweb_rules.py, and a client is told so in the well-known file Synapse serves, so it does not
-# offer it.
+# No room is encrypted. Synapse turns it on for none and the module refuses it, see
+# omegaweb_rules.py. A client is told in the well-known file Synapse serves that it is off unless
+# asked for. It is not told that it is forced off: Element then gives its user no identity at
+# sign-in, and an Element left at its defaults (force_verification) stops them at its next load to
+# confirm one.
 encryption_enabled_by_default_for_room_type: "off"
 extra_well_known_client_content:
     io.element.e2ee:
         default: false
-        force_disable: true
 
 # The application, which acts on the homeserver as its bot and as the users, see appservice.yaml.
 app_service_config_files:

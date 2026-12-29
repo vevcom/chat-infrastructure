@@ -5,9 +5,9 @@ Only the application creates spaces. A space is a room of type m.space, and the 
 is the one user who may create one, so every space on the homeserver is one the application knows.
 Any other room, such as a direct message or a group room, is created freely.
 
-No room is encrypted. Clients are told so in the well-known file, and this holds it for a client
-that does not listen: the encryption a new room asks for is left out, and turning it on later is
-refused.
+No room is encrypted. Clients are told in the well-known file that it is off unless asked for, and
+this holds it for a client that asks: the encryption a new room asks for is left out, and turning it
+on later is refused.
 
 In a room the bot is in, only the bot invites. The bot is in the spaces and their rooms, which it
 makes, and who is in those is decided in the application. The levels of such a room already keep
