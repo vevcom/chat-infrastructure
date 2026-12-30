@@ -19,8 +19,8 @@ MAS makes a user's account at their first sign in, from what the application's t
 
 The email is ignored, since the homeserver has no use for where a user is reached.
 
-The provider is under `upstream_oauth2` in the `site.yaml` of MAS. It asks for the scope `chat`, which is the one that brings
-`chat_localpart`. What the application does at that sign in is in its
+The provider is under `upstream_oauth2` in the `site.yaml` of MAS. It asks for the scope `chat_account`, which is the one that
+brings `chat_localpart`. What the application does at that sign in is in its
 [Chat users](https://github.com/vevcom/omegaweb-next/blob/main/docs/developers/architecture/chat.md#chat-users).
 
 **A user changes nothing about their account in the chat.** Between them, the two configs close the name, the picture, the
