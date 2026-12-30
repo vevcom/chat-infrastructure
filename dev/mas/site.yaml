@@ -39,7 +39,7 @@ upstream_oauth2:
           token_endpoint_auth_method: none
           pkce_method: always
           id_token_signed_response_alg: ES256
-          scope: openid profile chat
+          scope: openid profile chat_account
           claims_imports:
               localpart:
                   action: require
